@@ -1,3 +1,12 @@
+# [v0.11.4](https://github.com/multiformats/rust-cid/compare/v0.11.3...v0.11.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* add "multibase/std" feature to std feature set ([#193](https://github.com/multiformats/rust-cid/issues/193)) ([3a40f3a](https://github.com/multiformats/rust-cid/commit/3a40f3a2da7795acbdd406147ce7d5f16301fa09))
+* bump MSRV to 1.88 ([#194](https://github.com/multiformats/rust-cid/issues/194)) ([9a68871](https://github.com/multiformats/rust-cid/commit/9a688718ad1a43891e01e01afce4869ef2b3357a)
+
+
 # [v0.11.3](https://github.com/multiformats/rust-cid/compare/v0.11.2...v0.11.3) (2026-04-27)
 
 
