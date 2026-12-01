@@ -12,7 +12,7 @@ rust-version = "1.88"
 
 [features]
 default = ["std"]
-std = ["alloc", "multihash/std", "unsigned-varint/std"]
+std = ["alloc", "multihash/std", "unsigned-varint/std", "multibase/std"]
 alloc = ["dep:multibase", "multihash/alloc"]
 arb = ["dep:arbitrary", "dep:quickcheck", "dep:rand", "multihash/arb"]
 scale-codec = ["dep:parity-scale-codec", "multihash/scale-codec"]
