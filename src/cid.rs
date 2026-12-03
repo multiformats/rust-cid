@@ -148,7 +148,8 @@ impl<const S: usize> Cid<S> {
         if [version, codec] == [0x12, 0x20] {
             let mut digest = [0u8; 32];
             r.read_exact(&mut digest)?;
-            let mh = Multihash::wrap(version, &digest).expect("Digest is always 32 bytes.");
+            // The digest might not fit into a `Cid<S>` with a small `S`, return an error then.
+            let mh = Multihash::wrap(version, &digest)?;
             return Self::new_v0(mh);
         }
 
