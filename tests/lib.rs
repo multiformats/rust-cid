@@ -156,6 +156,16 @@ mod std_tests {
     }
 
     #[test]
+    fn v0_bytes_into_too_small_cid_returns_error() {
+        // A CIDv0 has a 32 byte digest, which doesn't fit into a `CidGeneric<16>`.
+        // Decoding must return an error instead of panicking.
+        let s = "QmdfTbBqBPQ7VNxZEYEj14VmRuZBkqFbiwReogJgS1zR1n";
+        let bytes = Cid::from_str(s).unwrap().to_bytes();
+        assert!(CidGeneric::<16>::try_from(bytes.as_slice()).is_err());
+        assert!(CidGeneric::<16>::from_str(s).is_err());
+    }
+
+    #[test]
     fn new_v0_accepts_only_32_bytes() {
         use multihash::Multihash;
         const SHA2_256: u64 = 0x12;
